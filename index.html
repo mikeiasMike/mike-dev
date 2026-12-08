@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mike | Engenheiro de software, automação e IA</title>
+  <meta name="description" content="Engenheiro de software. Construo sistemas, automações e IA que tiram o atraso da operação da sua empresa e ajudam a vender mais. Peça um orçamento.">
+  <meta name="theme-color" content="#0a0c0d">
+  <meta property="og:title" content="Mike | Engenheiro de software, automação e IA">
+  <meta property="og:description" content="Sistemas, automações e IA para sua empresa vender mais e trabalhar menos no manual.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Analytics sem cookies, sem dados pessoais: só contagem de visitas e cliques.
+       TODO: troque data-website-id pelo ID que o cloud.umami.is te deu. -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="COLOQUE-SEU-WEBSITE-ID-AQUI"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="nav-wrap">
+    <nav class="nav glass" aria-label="Principal">
+      <button class="logo" id="logo" type="button" aria-label="Mike, início">mike<span class="logo-dot" aria-hidden="true"></span></button>
+      <ul class="nav-links">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#trabalhos">Trabalhos</a></li>
+        <li><a href="#raio-x">Raio-X</a></li>
+      </ul>
+      <a class="btn btn-accent btn-sm" href="#orcamento">Pedir orçamento</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO: superfície + máquina revelada pela lente -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-layer hero-surface" id="heroSurface">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-title">
+              <span class="ht-line">Faço sua empresa</span>
+              <span class="ghosts" id="ghosts" role="group" aria-label="O que eu faço pela sua empresa">
+                <button type="button" class="ghost is-on" data-i="0">vender mais.</button>
+                <button type="button" class="ghost" data-i="1">repetir menos.</button>
+                <button type="button" class="ghost" data-i="2">decidir com dados.</button>
+                <button type="button" class="ghost" data-i="3">crescer sem caos.</button>
+              </span>
+            </h1>
+            <p class="hero-sub">Engenheiro de software. Construo sistemas, automações e IA que tiram o atraso da sua operação.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-accent" href="#orcamento">Pedir orçamento <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+              <a class="btn btn-glass" href="#trabalhos">Ver trabalhos</a>
+            </div>
+          </div>
+          <div class="hero-side" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- camada da máquina: clonada via JS a partir da superfície, visível só dentro da lente -->
+      <div class="hero-layer hero-machine" id="heroMachine" aria-hidden="true"></div>
+
+      <div class="lens" id="lens" aria-hidden="true">
+        <span class="lens-hint">passe o cursor</span>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="stack" aria-label="Tecnologias">
+      <div class="marquee" id="marquee">
+        <div class="marquee-track">
+          <!-- TODO: confirmar com o Mike quais tecnologias ele realmente usa -->
+          <img src="https://cdn.simpleicons.org/python/edeae3" alt="Python" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/typescript/edeae3" alt="TypeScript" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/nodedotjs/edeae3" alt="Node.js" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/react/edeae3" alt="React" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/nextdotjs/edeae3" alt="Next.js" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/postgresql/edeae3" alt="PostgreSQL" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/docker/edeae3" alt="Docker" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/scikitlearn/edeae3" alt="scikit-learn" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/pytorch/edeae3" alt="PyTorch" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/n8n/edeae3" alt="n8n" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/anthropic/edeae3" alt="Anthropic" width="28" height="28" loading="lazy">
+          <img src="https://cdn.simpleicons.org/googlecloud/edeae3" alt="Google Cloud" width="28" height="28" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section class="calc section" id="conta" aria-labelledby="calc-title">
+      <div class="calc-grid">
+        <div class="calc-copy reveal">
+          <h2 id="calc-title" class="h2">Quanto custa fazer na mão?</h2>
+          <p class="lead">Coloque os números de uma tarefa que se repete toda semana na sua empresa. Planilha, conferência, digitação, copiar e colar.</p>
+
+          <div class="calc-inputs">
+            <div class="field-range">
+              <div class="fr-head"><label for="cPeople">Pessoas fazendo isso</label><output id="oPeople" for="cPeople">3</output></div>
+              <input type="range" id="cPeople" min="1" max="40" value="3">
+            </div>
+            <div class="field-range">
+              <div class="fr-head"><label for="cHours">Horas por semana, cada</label><output id="oHours" for="cHours">6</output></div>
+              <input type="range" id="cHours" min="1" max="40" value="6">
+            </div>
+            <div class="field-range">
+              <div class="fr-head"><label for="cCost">Custo da hora (R$)</label><output id="oCost" for="cCost">45</output></div>
+              <input type="range" id="cCost" min="15" max="250" step="5" value="45">
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result reveal" aria-live="polite">
+          <p class="cr-label">Por ano, isso custa</p>
+          <p class="cr-value"><span class="cr-cur">R$</span><span id="rMoney">42.120</span></p>
+          <p class="cr-hours"><span id="rHours">936</span> horas de gente boa fazendo trabalho de máquina.</p>
+          <p class="cr-foot">É isso que uma automação pode devolver.</p>
+          <a class="btn btn-accent" href="#orcamento" data-prefill="calc">Pedir orçamento <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="services section" id="servicos" aria-labelledby="serv-title">
+      <h2 id="serv-title" class="h2 reveal">O que eu construo</h2>
+      <p class="lead reveal">Passe por cima de cada linha para ver o que isso vira na prática.</p>
+      <ol class="serv-list">
+        <li class="serv" tabindex="0">
+          <div class="serv-top"><span class="serv-name">Sistemas sob medida</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+          <div class="serv-under"><span class="serv-name">Sistemas sob medida</span><p>O controle que vive em seis planilhas vira um sistema com login, histórico e relatório.</p></div>
+        </li>
+        <li class="serv" tabindex="0">
+          <div class="serv-top"><span class="serv-name">Automação de operações</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+          <div class="serv-under"><span class="serv-name">Automação de operações</span><p>Pedido que chega no WhatsApp entra sozinho no ERP e avisa o estoque.</p></div>
+        </li>
+        <li class="serv" tabindex="0">
+          <div class="serv-top"><span class="serv-name">IA aplicada</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+          <div class="serv-under"><span class="serv-name">IA aplicada</span><p>Agentes que leem documentos, respondem clientes e resumem o dia para você.</p></div>
+        </li>
+        <li class="serv" tabindex="0">
+          <div class="serv-top"><span class="serv-name">Machine learning</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+          <div class="serv-under"><span class="serv-name">Machine learning</span><p>Previsão de demanda, score de clientes e alerta de fraude a partir dos seus próprios dados.</p></div>
+        </li>
+        <li class="serv" tabindex="0">
+          <div class="serv-top"><span class="serv-name">Sites que vendem</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+          <div class="serv-under"><span class="serv-name">Sites que vendem</span><p>Páginas rápidas, medidas e feitas para transformar visita em conversa. Como esta.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- TRABALHOS -->
+    <!-- TODO: substituir pelos cases reais do Mike (imagens 1600x1000, título, resultado real) -->
+    <section class="work section" id="trabalhos" aria-labelledby="work-title">
+      <h2 id="work-title" class="h2 reveal">Trabalhos selecionados</h2>
+      <div class="work-grid">
+        <article class="case case-lg reveal">
+          <!-- Fotos provisórias do Unsplash (licença livre) -->
+          <div class="case-media"><img src="https://images.unsplash.com/photo-1519069060891-f8c50519bf39?rect=1000,1000,4600,3000&auto=format&fit=crop&q=75&w=1600&h=1000" alt="Mão segurando um celular com o WhatsApp aberto" loading="lazy" width="1600" height="1000"></div>
+          <div class="case-body">
+            <h3>Atendimento automatizado de vendas</h3>
+            <p>Do primeiro contato ao agendamento, com contrato gerado e pagamento cobrado sem ninguém no meio.</p>
+            <p class="case-note">Exemplo ilustrativo. Case real em breve.</p>
+          </div>
+        </article>
+        <article class="case reveal">
+          <div class="case-media"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=75&w=1200&h=900" alt="Recepção de clínica" loading="lazy" width="1200" height="900"></div>
+          <div class="case-body">
+            <h3>Painel de gestão para clínicas</h3>
+            <p>Agenda, financeiro e indicadores em um lugar só.</p>
+            <p class="case-note">Exemplo ilustrativo.</p>
+          </div>
+        </article>
+        <article class="case reveal">
+          <div class="case-media"><img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&q=75&w=1200&h=900" alt="Pessoa usando notebook e smartphone ao mesmo tempo" loading="lazy" width="1200" height="900"></div>
+          <div class="case-body">
+            <h3>SDR automático</h3>
+            <p>Um agente que encontra, qualifica e aborda os próprios clientes.</p>
+            <p class="case-note">Exemplo ilustrativo.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RAIO-X -->
+    <section class="xray section" id="raio-x" aria-labelledby="xray-title">
+      <div class="xray-grid">
+        <div class="xray-copy reveal">
+          <h2 id="xray-title" class="h2">Um teste rápido de segurança</h2>
+          <p class="lead">Aperte o botão e veja o que o seu navegador conta para qualquer site, sem pedir licença.</p>
+          <p class="xray-promise"><i class="ph ph-shield-check" aria-hidden="true"></i> Tudo roda aqui no seu aparelho. Nada é enviado, nada é salvo.</p>
+          <div class="xray-actions">
+            <button class="btn btn-accent" id="xrayStart" type="button"><i class="ph ph-scan" aria-hidden="true"></i> Iniciar raio-X</button>
+            <button class="btn btn-glass" id="xrayClear" type="button" hidden>Apagar tudo</button>
+          </div>
+        </div>
+
+        <div class="xray-panel glass reveal" id="xrayPanel">
+          <div class="xp-head">
+            <span class="xp-title">raio-x.local</span>
+            <span class="xp-status" id="xrayStatus">aguardando</span>
+          </div>
+          <div class="xp-body" id="xrayBody" aria-live="polite">
+            <div class="xp-empty" id="xrayEmpty">
+              <i class="ph ph-fingerprint" aria-hidden="true"></i>
+              <p>Seu navegador está pronto para ser lido.</p>
+            </div>
+            <dl class="xp-list" id="xrayList"></dl>
+          </div>
+          <div class="xp-verdict" id="xrayVerdict" hidden>
+            <p id="xrayVerdictText"></p>
+            <a class="btn btn-accent btn-sm" href="#orcamento" data-prefill="seguranca">Quero proteger minha empresa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="process section" aria-labelledby="proc-title">
+      <h2 id="proc-title" class="h2 reveal">Como funciona</h2>
+      <div class="proc-track">
+        <div class="proc reveal"><h3>Conversa</h3><p>Você me conta onde a operação trava. Eu faço as perguntas chatas.</p></div>
+        <div class="proc reveal"><h3>Proposta</h3><p>Escopo, prazo e preço por escrito, antes de qualquer linha de código.</p></div>
+        <div class="proc reveal"><h3>Construção</h3><p>Entregas curtas que você testa e ajusta enquanto o projeto anda.</p></div>
+        <div class="proc reveal"><h3>Evolução</h3><p>Depois de no ar, acompanho, meço e melhoro o que dá resultado.</p></div>
+      </div>
+    </section>
+
+    <!-- ORÇAMENTO -->
+    <section class="quote section" id="orcamento" aria-labelledby="quote-title">
+      <div class="quote-grid">
+        <div class="quote-copy reveal">
+          <h2 id="quote-title" class="h2 h2-xl">Vamos destravar sua operação?</h2>
+          <p class="lead">Preencha em um minuto. A mensagem abre pronta no WhatsApp e eu respondo por lá.</p>
+        </div>
+
+        <form class="quote-form glass reveal" id="quoteForm" novalidate>
+          <div class="f-row">
+            <div class="f-field">
+              <label for="fName">Seu nome</label>
+              <input id="fName" name="nome" type="text" autocomplete="name" required>
+              <p class="f-error" id="eName" hidden>Diga como posso te chamar.</p>
+            </div>
+            <div class="f-field">
+              <label for="fCompany">Empresa</label>
+              <input id="fCompany" name="empresa" type="text" autocomplete="organization">
+              <p class="f-help">Opcional.</p>
+            </div>
+          </div>
+
+          <fieldset class="f-field">
+            <legend>O que você precisa?</legend>
+            <div class="chips" id="needChips">
+              <label class="chip"><input type="checkbox" name="need" value="Sistema sob medida"><span>Sistema</span></label>
+              <label class="chip"><input type="checkbox" name="need" value="Automação"><span>Automação</span></label>
+              <label class="chip"><input type="checkbox" name="need" value="IA"><span>IA</span></label>
+              <label class="chip"><input type="checkbox" name="need" value="Machine learning"><span>Machine learning</span></label>
+              <label class="chip"><input type="checkbox" name="need" value="Site"><span>Site</span></label>
+              <label class="chip"><input type="checkbox" name="need" value="Segurança"><span>Segurança</span></label>
+            </div>
+            <p class="f-error" id="eNeed" hidden>Escolha pelo menos uma opção.</p>
+          </fieldset>
+
+          <fieldset class="f-field">
+            <legend>Para quando?</legend>
+            <div class="chips" id="whenChips">
+              <label class="chip"><input type="radio" name="when" value="O quanto antes"><span>O quanto antes</span></label>
+              <label class="chip"><input type="radio" name="when" value="Próximos 3 meses"><span>Próximos 3 meses</span></label>
+              <label class="chip"><input type="radio" name="when" value="Só explorando" checked><span>Só explorando</span></label>
+            </div>
+          </fieldset>
+
+          <div class="f-field">
+            <label for="fMsg">Conte o problema</label>
+            <textarea id="fMsg" name="mensagem" rows="4"></textarea>
+            <p class="f-help">Ex.: "Perdemos 2 horas por dia lançando pedidos no sistema."</p>
+          </div>
+
+          <button class="btn btn-accent btn-block" type="submit"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i> Enviar no WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="foot-big">mike<span class="logo-dot" aria-hidden="true"></span></p>
+    <!-- TODO: links reais -->
+    <ul class="foot-links">
+      <li><a href="#" data-wa>WhatsApp</a></li>
+      <li><a href="#" rel="noopener">LinkedIn</a></li>
+      <li><a href="#" rel="noopener">GitHub</a></li>
+    </ul>
+    <p class="foot-small">© 2026 Mike. Este site não usa cookies nem rastreadores. Irônico, considerando o raio-X.</p>
+  </footer>
+
+  <!-- SEGREDOS -->
+  <div class="secrets" id="secrets">
+    <button class="secrets-pill glass" id="secretsBtn" type="button" aria-expanded="false" aria-controls="secretsPanel">
+      <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+      <span><strong id="secretsCount">0</strong>/6 segredos</span>
+    </button>
+    <div class="secrets-panel glass" id="secretsPanel" hidden>
+      <p class="sp-title">Este site esconde 6 coisas.</p>
+      <ul class="sp-list" id="secretsList"></ul>
+      <div class="sp-done" id="secretsDone" hidden>
+        <p>Você viu a máquina inteira. Pouca gente chega aqui.</p>
+        <a class="btn btn-accent btn-sm" href="#" id="secretsWa">Contar que achei os 6</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-zone" id="toasts" aria-live="polite"></div>
+
+  <script src="js/field.js"></script>
+  <script src="js/xray.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
