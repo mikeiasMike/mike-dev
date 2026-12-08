@@ -1,7 +1,7 @@
 /* Mike. Portfólio. Interações principais. */
 
-// TODO: coloque aqui o número do WhatsApp com DDI + DDD, só dígitos. Ex.: 5511987654321
-const WHATSAPP = '5500000000000';
+// WhatsApp com DDI + DDD, só dígitos.
+const WHATSAPP = '5598985008577';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
