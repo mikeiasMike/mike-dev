@@ -335,10 +335,23 @@ $('#xrayClear').addEventListener('click', () => { window.XRay.clear(); $('#xrayC
 (function quote() {
   const form = $('#quoteForm');
   const name = $('#fName'), msg = $('#fMsg');
+  const kindOf = () => ($('input[name="kind"]:checked') || {}).value || 'projeto';
+  const setKind = (k) => {
+    const r = $(`input[name="kind"][value="${k}"]`); if (r) r.checked = true;
+    $$('[data-only]', form).forEach(el => { el.hidden = el.dataset.only !== k; });
+    $('#fMsgLabel').textContent = k === 'vaga' ? 'Conte sobre a vaga' : 'Conte o problema';
+    $('#fMsgHelp').textContent = k === 'vaga'
+      ? 'Ex.: "Vaga de AI Engineer, híbrido em São Paulo, time de dados."'
+      : 'Ex.: "Perdemos 2 horas por dia lançando pedidos no sistema."';
+    err('#eNeed', false);
+  };
+  $$('input[name="kind"]').forEach(i => i.addEventListener('change', () => setKind(i.value)));
 
   // CTAs que chegam com contexto preenchem a mensagem
   $$('[data-prefill]').forEach(a => a.addEventListener('click', () => {
     const kind = a.dataset.prefill;
+    if (kind === 'vaga' || kind === 'projeto') { setKind(kind); return; }
+    setKind('projeto');
     if (kind === 'calc') {
       const m = $('#rMoney').textContent, hr = $('#rHours').textContent;
       if (!msg.value) msg.value = `Fiz a conta no seu site: uma tarefa manual custa R$ ${m} por ano (${hr} horas). Quero automatizar.`;
@@ -357,23 +370,25 @@ $('#xrayClear').addEventListener('click', () => { window.XRay.clear(); $('#xrayC
 
   form.addEventListener('submit', e => {
     e.preventDefault();
+    const kind = kindOf();
     const needs = $$('input[name="need"]:checked').map(i => i.value);
     const okName = name.value.trim().length > 1;
+    const okNeed = kind === 'vaga' || needs.length > 0;
     err('#eName', !okName, name);
-    err('#eNeed', needs.length === 0);
+    err('#eNeed', !okNeed);
     if (!okName) { name.focus(); return; }
-    if (!needs.length) { $('#needChips input').focus(); return; }
+    if (!okNeed) { $('#needChips input').focus(); return; }
 
     const company = $('#fCompany').value.trim();
     const when = ($('input[name="when"]:checked') || {}).value || '';
     const lines = [
       `Oi Mike! Sou ${name.value.trim()}${company ? `, da ${company}` : ''}.`,
-      `Preciso de: ${needs.join(', ')}.`,
-      when && `Prazo: ${when}.`,
+      kind === 'vaga' ? 'Vi seu portfólio e quero conversar sobre uma vaga no meu time.' : `Tenho um projeto. Preciso de: ${needs.join(', ')}.`,
+      kind === 'projeto' && when && `Prazo: ${when}.`,
       msg.value.trim() && `\n${msg.value.trim()}`,
       Secrets.count() ? `\n(achei ${Secrets.count()}/6 segredos no seu site)` : '',
     ].filter(Boolean);
-    track('orcamento-enviado', { needs: needs.join(','), when });
+    track(kind === 'vaga' ? 'contato-vaga-enviado' : 'orcamento-enviado', { needs: needs.join(','), when });
     window.open(waLink(lines.join('\n')), '_blank', 'noopener');
   });
   name.addEventListener('input', () => { if (name.value.trim().length > 1) err('#eName', false, name); });
@@ -385,7 +400,7 @@ $('#xrayClear').addEventListener('click', () => { window.XRay.clear(); $('#xrayC
   });
 })();
 
-$$('a[href="#orcamento"]').forEach(a => a.addEventListener('click', () => track('cta-pedir-orcamento', { origem: a.closest('section,header')?.id || 'desconhecida' })));
+$$('a[href="#contato"]').forEach(a => a.addEventListener('click', () => track('cta-contato', { origem: a.closest('section,header')?.id || 'desconhecida' })));
 
 /* ---------------------------------------------------------------
    Marquee (duplica a trilha para loop contínuo)
