@@ -165,20 +165,20 @@ function restartCycle() {
   };
   addAnno($('.ht-line', clone), 'h1  Geist 660  tracking -0.045em', { left: '0', top: '-1.6rem' });
   addAnno($('.hero-sub', clone), 'p.hero-sub  max 34ch', { left: '0', top: '-1.4rem' });
-  addAnno($('.hero-ctas', clone), 'onclick → wa.me/…?text=orçamento', { left: '0', bottom: '-1.6rem' });
+  addAnno($('.hero-ctas', clone), 'onclick → wa.me/…?text=vaga', { left: '0', bottom: '-1.6rem' });
 
   const side = $('.hero-side', clone);
-  side.innerHTML = `<pre class="code"><i>// o que roda por baixo de uma empresa rápida</i>
-<b>quando</b> pedido.chega(<span>"whatsapp"</span>) {
-  cliente = crm.encontrar(pedido.telefone)
-  estoque.reservar(pedido.itens)
-  erp.lancar(pedido)          <i>// antes: 12 min</i>
-  financeiro.gerarBoleto(cliente)
-  ia.responder(cliente, <span>"confirmado"</span>)
+  side.innerHTML = `<pre class="code"><i>// o agente de agendamento, em produção</i>
+<b>quando</b> mensagem.chega(<span>"whatsapp"</span>) {
+  paciente = crm.encontrar(msg.telefone)
+  horarios = agenda.livres(paciente)
+  ia.responder(paciente, horarios)
+  agenda.marcar(escolha)    <i>// 24/7</i>
+  crm.registrar(paciente)
 }
 
-previsao = modelo.prever(vendas, <b>30</b>)
-<b>se</b> (previsao > estoque) compras.avisar()</pre>
+<i>// RAG + SQL sobre os dados do ERP</i>
+agente.perguntar(<span>"quanto entrou no mês?"</span>)</pre>
 <p class="found">// você achou a máquina.</p>`;
   $$('.ghost', clone).forEach((g, k) => g.style.setProperty('--d', getComputedStyle($$('#heroSurface .ghost')[k]).getPropertyValue('--d')));
 
@@ -341,7 +341,7 @@ $('#xrayClear').addEventListener('click', () => { window.XRay.clear(); $('#xrayC
     $$('[data-only]', form).forEach(el => { el.hidden = el.dataset.only !== k; });
     $('#fMsgLabel').textContent = k === 'vaga' ? 'Conte sobre a vaga' : 'Conte o problema';
     $('#fMsgHelp').textContent = k === 'vaga'
-      ? 'Ex.: "Vaga de AI Engineer, híbrido em São Paulo, time de dados."'
+      ? 'Ex.: "Vaga de AI Engineer Pleno, híbrido em São Paulo, time de dados."'
       : 'Ex.: "Perdemos 2 horas por dia lançando pedidos no sistema."';
     err('#eNeed', false);
   };
